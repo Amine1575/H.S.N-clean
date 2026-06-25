@@ -475,14 +475,24 @@
             .hero h1 { font-size: 2rem; }
             .hero p { font-size: 1.05rem; }
             /* Disable flip on touch devices, show both stacked */
-            .service-card { height: auto; perspective: none; }
-            .service-card-inner { transform: none !important; transform-style: flat; transition: none; height: auto; position: static; display: flex; flex-direction: column; }
-            .service-card-front, .service-card-back { position: static; backface-visibility: visible; -webkit-backface-visibility: visible; transform: none; height: auto; }
-            .service-card-back { display: none; }
-            .service-img { height: 190px; }
-            .gallery { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
-            .container { padding: 1.2rem; }
-        }
+            .service-card-back {
+        display: block;
+        padding: 1.2rem;
+        margin-top: 0;
+    }
+
+    .service-img {
+        height: 190px;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+
+    .container {
+        padding: 1.2rem;
+    }
+}
         @media (max-width: 576px) {
             .logo { font-size: 2rem; }
             .hero h1 { font-size: 1.7rem; }
@@ -552,7 +562,7 @@
                             <div class="service-content">
                                 <h3>Nettoyage et Ponçage des Sols</h3>
                                 <p>Nous redonnons vie à vos sols avec un ponçage et nettoyage professionnel de haute précision.</p>
-                                <span class="btn">En savoir plus</span>
+                                <button class="btn service-toggle">En savoir plus </button>
                             </div>
                         </div>
                         <div class="service-card-back">
@@ -588,7 +598,7 @@
                             <div class="service-content">
                                 <h3>Nettoyage des Jardins</h3>
                                 <p>Entretien complet de vos espaces verts pour un jardin toujours propre et accueillant.</p>
-                                <span class="btn">En savoir plus</span>
+                                <button class="btn service-toggle">En savoir plus </button>
                             </div>
                         </div>
                         <div class="service-card-back">
@@ -624,7 +634,7 @@
                             <div class="service-content">
                                 <h3>Nettoyage des Façades</h3>
                                 <p>Redonnez éclat et prestige à votre bâtiment — un nettoyage expert pour une façade impeccable et valorisée.</p>
-                                <span class="btn">En savoir plus</span>
+                                <button class="btn service-toggle">En savoir plus </button>
                             </div>
                         </div>
                         <div class="service-card-back">
@@ -660,7 +670,7 @@
                             <div class="service-content">
                                 <h3>Nettoyage de Moquettes</h3>
                                 <p>Nettoyage en profondeur pour éliminer taches, odeurs et allergènes de vos moquettes et tapis.</p>
-                                <span class="btn">En savoir plus</span>
+                                <button class="btn service-toggle">En savoir plus</button>
                             </div>
                         </div>
                         <div class="service-card-back">
@@ -696,7 +706,7 @@
                             <div class="service-content">
                                 <h3>Nettoyage de Fauteuils</h3>
                                 <p>Nettoyage professionnel de tous types de fauteuils, canapés et sièges de bureau.</p>
-                                <span class="btn">En savoir plus</span>
+                                <button class="btn service-toggle">En savoir plus</button>
                             </div>
                         </div>
                         <div class="service-card-back">
@@ -810,7 +820,7 @@
                             <div class="service-content">
                                 <h3>Collecte des Déchets</h3>
                                 <p>Collecte, évacuation et gestion des déchets pour entreprises, chantiers, résidences et collectivités.</p>
-                                <span class="btn">En savoir plus</span>
+                                <button class="btn service-toggle">En savoir plus</button>
                             </div>
                         </div>
                         <div class="service-card-back">
@@ -965,7 +975,52 @@
                 obs.observe(card);
             });
         }
-    </script>
 
+        // ========================
+        // Service card flip on click (for mobile)
+        // ========================
+        const serviceToggles = document.querySelectorAll('.service-toggle');
+        serviceToggles.forEach(toggle => {
+            toggle.addEventListener('click', () => {
+                const card = toggle.closest('.service-card');
+                card.classList.toggle('flipped');
+          @media (max-width: 768px) {
+
+    service-card {
+        height: 430px;
+        perspective: 1000px;
+    }
+
+    service-card-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        transform-style: preserve-3d;
+        transition: transform 0.8s;
+    }
+
+    service-card.flipped .service-card-inner {
+        transform: rotateY(180deg);
+    }
+
+    service-card-front,
+    service-card-back {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+    }
+
+    .service-card-back {
+        transform: rotateY(180deg);
+        display: flex;
+    }
+}
+
+            });
+        });
+    </script>
+document.querySelectorAll('.service-toggle').forEach(btn => {
 </body>
 </html>
